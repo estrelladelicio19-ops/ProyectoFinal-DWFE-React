@@ -19,7 +19,7 @@ export default function App() {
         <Route index element={<Inicio />} />
         <Route path="/ExperienciaSmart" element={<ExperienciaSmart/>} />
         <Route path="/categorias" element={<CategoriaProductos/>} />
-        <Route path="/productos" element={<CatalogoProductos/>} />
+        <Route path="/productos/:id" element={<CardProductos />} />
         <Route path="/contactanos" element={<Contactanos />} />
         <Route path="/nuestro-equipo" element={<NuestroEquipo />} />
       </Route>

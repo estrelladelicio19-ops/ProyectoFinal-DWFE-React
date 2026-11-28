@@ -6,7 +6,6 @@ import {
   borrarProducto,
   actualizarProducto,
 } from "../services/ProductoServices";
-import CardProductos from "./CardProductos";
 import FormularioProducto from "./FormularioProducto";
 import "../estilosEstrella.css";
 
@@ -23,6 +22,7 @@ export default function CatalogoProductos() {
     categoriaId: "",
   });
   const [mensaje, setMensaje] = useState("");
+  const navegar = useNavigate();
 
   async function listar() {
     const resultado = await obtenerProductos();
@@ -60,11 +60,13 @@ export default function CatalogoProductos() {
     setProductoEditar(productoeditar);
   }
 
+  function verDetalle(producto) {
+    navegar(`/producto/${producto.id}`, { state: { producto } });
+  }
+
   useEffect(() => {
     listar();
   }, []);
-
-  const navegar = useNavigate();
 
   return (
     <main className="catalogo-page">
@@ -79,19 +81,29 @@ export default function CatalogoProductos() {
 
       <section className="products-container">
         {productos.map((e) => (
-          <CardProductos
-            key={e.id}
-            id={e.id}
-            marca={e.marca}
-            nombre={e.nombre}
-            descripcion={e.descripcion}
-            precio={e.precio}
-            moneda={e.moneda}
-            imagen={e.imagen}
-            categoriaId={e.categoriaId}
-            eliminar={eliminarProducto}
-            editar={editarProducto}
-          />
+          <article key={e.id} className="catalogo-card">
+            <div className="producto-img-box">
+              <img
+                src={e.imagen}
+                alt={e.nombre}
+                className="producto-imagen"
+              />
+            </div>
+
+            <h3 className="catalogo-card-nombre">{e.nombre}</h3>
+
+            <p className="catalogo-card-precio">
+              {e.precio} {e.moneda}
+            </p>
+
+            <button
+              type="button"
+              className="btn-ver-detalle"
+              onClick={() => verDetalle(e)}
+            >
+              Ver detalle
+            </button>
+          </article>
         ))}
       </section>
     </main>
