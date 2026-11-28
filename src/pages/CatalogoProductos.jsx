@@ -6,7 +6,7 @@ import {
   borrarProducto,
   actualizarProducto,
 } from "../services/ProductoServices";
-import { obtenerCategoria } from "../services/CategoriaProducto";
+import { obtenerCategoria } from "../services/CategoriaServices";
 import FormularioProducto from "../components/FormularioProducto";
 import "../estilosEstrella.css";
 import "../estilosCatalogo.css";
