@@ -23,9 +23,13 @@ export default function CardProducto({ id, marca, nombre, descripcion, precio, m
                 <span className="product-category">{marca}</span>
 
                 <h3>{nombre}</h3>
-                
-                <div className="product-image">
-                    <img src={imagen} alt={nombre} />
+
+                <div className="producto-img-box">
+                    <img
+                        src={imagen}
+                        alt={nombre}
+                        className="producto-imagen"
+                    />
                 </div>
 
                 <span>{descripcion}</span>

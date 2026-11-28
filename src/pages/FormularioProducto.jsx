@@ -1,76 +1,131 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState } from "react";
 
-export default function FormularioProducto({productoEditar, guardar}){
-const [Formulario, setFormulario]=useState(
-    {
-        id: 0,
-            marca: "",
-            nombre: "",
-            descripcion: "",
-            precio: 0,
-            moneda: "",
-            imagen: "",
-            categoriaId: ""
-    }
-)
-function manejarCambio(e)
-{
-    const{name, value} = e.target;
+
+export default function FormularioProducto({ productoEditar, guardar }) {
+  const [Formulario, setFormulario] = useState({
+    id: 0,
+    marca: "",
+    nombre: "",
+    descripcion: "",
+    precio: 0,
+    moneda: "",
+    imagen: "",
+    categoriaId: "",
+  });
+
+  function manejarCambio(e) {
+    const { name, value } = e.target;
     setFormulario({
-        ...Formulario,
-        [name]: [name]=="precio"? Number(value):value
+      ...Formulario,
+      [name]: name === "precio" ? Number(value) : value,
     });
-    
-}  
+  }
 
-function agregar(e){
+  function agregar(e) {
     e.preventDefault();
     console.log(Formulario);
     guardar(Formulario);
-}
+  }
 
+  useEffect(() => {
+    setFormulario(productoEditar);
+  }, [productoEditar]);
 
-useEffect(()=>{
-    
-        setFormulario(productoEditar);
-    },[productoEditar])
+  const esEdicion = Formulario.id > 0;
 
-    return(
-        <>
-        <form onSubmit={agregar}>
+  return (
+    <form className="producto-form" onSubmit={agregar}>
+      <h2 className="producto-form-titulo">
+        {esEdicion ? "Editar Producto" : "Nuevo Producto"}
+      </h2>
 
-            <label htmlFor="categoriaId">Categoria</label>
-            <input type="text" id="categoriaId" name="categoriaId" value={Formulario.categoriaId} onChange={manejarCambio}></input> 
-            <br />
-            <br />
-            <label htmlFor="nombre">Nombre</label>
-            <input type="text" id="nombre" name="nombre" value={Formulario.nombre} onChange={manejarCambio}></input> 
-            <br />
-            <br />
-            <label htmlFor="marca">Marca</label>
-            <input type="text" id="marca" name="marca" value={Formulario.marca} onChange={manejarCambio}></input> 
-            <br />
-            <br />
-            <label htmlFor="descripcion">Descripción</label>
-            <input type="text" id="descripcion" name="descripcion" value={Formulario.descripcion} onChange={manejarCambio}></input> 
-            <br />
-            <br />
-            <label htmlFor="precio">Precio</label>
-            <input type="number" id="precio" name="precio" value={Formulario.precio} onChange={manejarCambio}></input> 
-            <br />
-            <br />
-            <label htmlFor="moneda">Moneda</label>
-            <input type="text" id="moneda" name="moneda" value={Formulario.moneda} onChange={manejarCambio}></input> 
-            <br />
-            <br />
-            <label htmlFor="imagen">Imagen</label>
-            <input type="url" id="imagen" name="imagen" value={Formulario.imagen} onChange={manejarCambio}></input> 
-            <br />
-            <br />
-            <button>{Formulario.id > 0? "Editar" :"Guardar"}</button>
+      <div className="form-grid">
+        <div className="form-group">
+          <label htmlFor="categoriaId">Categoría</label>
+          <input
+            type="text"
+            id="categoriaId"
+            name="categoriaId"
+            value={Formulario.categoriaId}
+            onChange={manejarCambio}
+          />
+        </div>
 
-        </form>
-        
-        </>
-    )
+        <div className="form-group">
+          <label htmlFor="nombre">Nombre</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            value={Formulario.nombre}
+            onChange={manejarCambio}
+          />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="marca">Marca</label>
+          <input
+            type="text"
+            id="marca"
+            name="marca"
+            value={Formulario.marca}
+            onChange={manejarCambio}
+          />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="precio">Precio</label>
+          <input
+            type="number"
+            id="precio"
+            name="precio"
+            value={Formulario.precio}
+            onChange={manejarCambio}
+          />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="moneda">Moneda</label>
+          <input
+            type="text"
+            id="moneda"
+            name="moneda"
+            value={Formulario.moneda}
+            onChange={manejarCambio}
+          />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="imagen">Imagen (URL)</label>
+          <input
+            type="url"
+            id="imagen"
+            name="imagen"
+            value={Formulario.imagen}
+            onChange={manejarCambio}
+          />
+        </div>
+
+        <div className="form-group form-group-full">
+          <label htmlFor="descripcion">Descripción</label>
+          <input
+            type="text"
+            id="descripcion"
+            name="descripcion"
+            value={Formulario.descripcion}
+            onChange={manejarCambio}
+          />
+        </div>
+      </div>
+
+      <div className="form-acciones">
+        <button
+          type="submit"
+          className={`btn-submit ${esEdicion ? "btn-editar" : "btn-guardar"}`}
+        >
+          {esEdicion ? "Editar" : "Guardar"}
+        </button>
+      </div>
+    </form>
+  );
 }
