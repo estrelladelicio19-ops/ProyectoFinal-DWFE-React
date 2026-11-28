@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom";
 import { guardarCategoria, obtenerCategoria, borrarCategoria, actualizarCategoria } from "../services/CategoriaProducto"
-import FormularioCategoria from "./FormularioCategoria";
-import CatalogoProductos from "./CatalogoProductos";
+import FormularioCategoria from "../components/FormularioCategoria";
+import "../estilosJohan.css";
 
 
 export default function CatalogoCategoria() {
     const navegar = useNavigate();
     const [categorias, setCategorias] = useState([]);
+    const [cargando, setCargando] = useState(true);
     const [categoriaEditar, setCategoriaEditar] = useState({
         id: 0,
         nombre:"",
@@ -62,9 +63,24 @@ export default function CatalogoCategoria() {
 
     useEffect(
         () => {
-            listar().catch((error) => {
-                setMensaje(error instanceof Error ? error.message : "Error al cargar categorías");
-            });
+            let componenteActivo = true;
+
+            obtenerCategoria()
+                .then((resultado) => {
+                    if (componenteActivo) setCategorias(resultado);
+                })
+                .catch((error) => {
+                    if (componenteActivo) {
+                        setMensaje(error instanceof Error ? error.message : "Error al cargar categorías");
+                    }
+                })
+                .finally(() => {
+                    if (componenteActivo) setCargando(false);
+                });
+
+            return () => {
+                componenteActivo = false;
+            };
         }
         , []
     )
@@ -80,20 +96,35 @@ export default function CatalogoCategoria() {
                 <h2>Categorías</h2>
                 <span>{categorias.length} {categorias.length === 1 ? "categoría" : "categorías"}</span>
             </div>
-            {categorias.length > 0 ? (
+            {cargando ? (
+                <p className="category-empty" role="status">Cargando categorías...</p>
+            ) : categorias.length > 0 ? (
                 <section className="category-grid" aria-label="Lista de categorías">
                     {categorias.map(e => (
                         <article className="category-card" key={e.id}>
                             {e.imagen && (
                                 <div className="category-card__image">
-                                    <img src={e.imagen} alt={e.nombre} />
+                                    <img
+                                        src={e.imagen}
+                                        alt={`Imagen representativa de ${e.nombre}`}
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
                                 </div>
                             )}
                             <h3>{e.nombre}</h3>
                             <div className="category-card__actions">
                                 <button type="button" className="category-button category-button--edit" onClick={() => editarCategoria(e)}>Editar</button>
                                 <button type="button" className="category-button category-button--delete" onClick={() => eliminarCategoria(e.id)}>Eliminar</button> 
-                                <button type="button" className="category-button category-button--catalogo" onClick={() => navegar(`/catalogo`)}>Ver en catálogo</button>
+                                <button
+                                    type="button"
+                                    className="category-button category-button--catalogo"
+                                    onClick={() => navegar(
+                                        `/catalogo?categoriaId=${encodeURIComponent(e.id)}&categoriaNombre=${encodeURIComponent(e.nombre)}`
+                                    )}
+                                >
+                                    Ver en catálogo
+                                </button>
                             </div>
                         </article>
                     ))}

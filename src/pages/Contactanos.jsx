@@ -62,7 +62,7 @@ function Contactanos() {
             >
               <img
                 src={Facebook}
-                alt="Facebook"
+                alt=""
               />
               <span>Facebook</span>
             </a>
@@ -76,7 +76,7 @@ function Contactanos() {
               <img
                 src={Instagram}
                 width="200"
-                alt="Instagram"
+                alt=""
               />
               <span>Instagram</span>
             </a>
@@ -89,7 +89,7 @@ function Contactanos() {
             >
               <img
                 src={TikTok}
-                alt="TikTok"
+                alt=""
               />
               <span>TikTok</span>
             </a>
@@ -102,7 +102,7 @@ function Contactanos() {
             >
               <img
                 src={Youtube}
-                alt="YouTube"
+                alt=""
               />
               <span>YouTube</span>
             </a>
@@ -115,7 +115,7 @@ function Contactanos() {
             >
               <img
                 src={WhatsApp}
-                alt="WhatsApp"
+                alt=""
               />
               <span>WhatsApp</span>
             </a>

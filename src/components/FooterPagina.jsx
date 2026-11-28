@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import '../estilosEstrella.css'
 export default function Footer() {
   return (
@@ -37,6 +38,8 @@ export default function Footer() {
                     <li><a href="contacto.html" data-i18n="sopAyu">Soporte y Ayuda</a></li>
 
                     <li><a href="contacto.html" data-i18n="contacto">Contacto</a></li>
+
+                    <li><Link to="/dashboard">Administrador</Link></li>
 
                 </ul>
 

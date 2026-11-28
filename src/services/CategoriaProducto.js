@@ -17,8 +17,10 @@ export async function obtenerCategoria()
     if (!resultado || !Array.isArray(resultado.data)) {
         throw new Error("La respuesta de categorías no contiene una lista válida");
     }
-
+    
     return resultado.data;
+
+    
 }
 
 export async function guardarCategoria(producto) {    

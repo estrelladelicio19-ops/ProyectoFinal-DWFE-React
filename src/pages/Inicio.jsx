@@ -12,7 +12,10 @@ function Inicio() {
     <>
       <section className="experiencia">
         <div className="exp-img">
-          <img src={experienciaImg} alt="Lobby del Hotel" />
+          <img
+            src={experienciaImg}
+            alt="Interior de Minimarket Tech con productos electrónicos y atención en caja"
+          />
         </div>
 
         <div className="exp-texto">
@@ -88,7 +91,7 @@ function Inicio() {
 
         <div className="galeria">
           <div className="card">
-            <img src= {compylapImg} alt="Habitaciones" />
+            <img src={compylapImg} alt="Computadoras portátiles para trabajo y estudio" />
             <div className="info">
               <h3 data-i18n="gale1">Computación y Laptops</h3>
               <p data-i18n="desGale1">
@@ -98,7 +101,7 @@ function Inicio() {
           </div>
 
           <div className="card">
-            <img src={celytab} alt="Restaurante" />
+            <img src={celytab} alt="Teléfono inteligente y tableta" />
             <div className="info">
               <h3 data-i18n="gale2">Celulares y Tablets</h3>
               <p data-i18n="desGale2">
@@ -108,7 +111,7 @@ function Inicio() {
           </div>
 
           <div className="card">
-            <img src= {gaming} alt="Piscina" />
+            <img src={gaming} alt="Control de videojuegos inalámbrico" />
             <div className="info">
               <h3 data-i18n="gale3">Gaming</h3>
               <p data-i18n="desGale3">
@@ -118,7 +121,7 @@ function Inicio() {
           </div>
 
           <div className="card">
-            <img src= {shome} alt="Eventos" />
+            <img src={shome} alt="Tableta para controlar dispositivos de un hogar inteligente" />
             <div className="info">
               <h3 data-i18n="gale4">Smart Home y Oficina</h3>
               <p data-i18n="desGale4">

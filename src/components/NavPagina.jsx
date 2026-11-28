@@ -3,6 +3,11 @@ import { NavLink } from "react-router-dom";
 import '../App.css'
 
 export default function Nav() {
+
+   function claseactiva({ isActive, isPending }) {
+    return isPending ? "pending" : isActive ? "active" : "";
+  }
+  
   const [menuAbierto, setMenuAbierto] = useState(false);
   const [subMenuAbierto, setSubMenuAbierto] = useState(null);
 
@@ -11,11 +16,7 @@ export default function Nav() {
     return `nav-link ${estado}`.trim();
   }
 
-  function toggleSubMenu(nombre, e) {
-    // En móviles evita navegar de inmediato si solo se quiere abrir el submenú
-    if (window.innerWidth <= 768) {
-      e.preventDefault();
-    }
+  function toggleSubMenu(nombre) {
     setSubMenuAbierto((prev) => (prev === nombre ? null : nombre));
   }
 
@@ -25,18 +26,21 @@ export default function Nav() {
   }
 
   return (
-    <nav className="menu-bar">
+    <nav className="menu-bar" aria-label="Navegación principal">
       <button
         type="button"
-        className="hamburguesa"
-        aria-label="Abrir o cerrar menú"
+        className={`hamburguesa ${menuAbierto ? "activo" : ""}`}
+        aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"}
+        aria-controls="menu-principal"
         aria-expanded={menuAbierto}
         onClick={() => setMenuAbierto((prev) => !prev)}
       >
-       
+        <span />
+        <span />
+        <span />
       </button>
 
-      <ul className={`menus ${menuAbierto ? "abierto" : ""}`}>
+      <ul id="menu-principal" className={`menus ${menuAbierto ? "abierto" : ""}`}>
         <li>
           <NavLink
             to="/"
@@ -67,65 +71,27 @@ export default function Nav() {
             to="/categorias"
             className={claseActiva}
             data-i18n="categorias"
-            onClick={(e) => toggleSubMenu("categorias", e)}
+            onClick={cerrarMenus}
           >
             Categorias
           </NavLink>
-          <ul className="submenu">
-            <li>
-              <NavLink
-                to="/categorias-computacion"
-                className={claseActiva}
-                data-i18n="compLap"
-                onClick={cerrarMenus}
-              >
-                Computación y Laptos
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/categorias-celulares"
-                className={claseActiva}
-                data-i18n="celyTab"
-                onClick={cerrarMenus}
-              >
-                Celurares y Tablets
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/categorias-gaming"
-                className={claseActiva}
-                data-i18n="gaming"
-                onClick={cerrarMenus}
-              >
-                Gaming
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/categorias-smarthome"
-                className={claseActiva}
-                data-i18n="smartHome"
-                onClick={cerrarMenus}
-              >
-                Smart Home y Oficina
-              </NavLink>
-            </li>
-          </ul>
         </li>
 
 
         <li
-          className={`desplegable ${subMenuAbierto === "categorias" ? "open" : ""}`}>
-          <NavLink
-            className="nav-link"
+          className={`desplegable ${subMenuAbierto === "soporte" ? "open" : ""}`}
+        >
+          <button
+            type="button"
+            className="nav-link nav-link--submenu"
+            aria-expanded={subMenuAbierto === "soporte"}
+            aria-controls="submenu-soporte"
             data-i18n="sopAyu"
-            onClick={(e) => toggleSubMenu("soporte", e)}
+            onClick={() => toggleSubMenu("soporte")}
           >
             Soporte / Ayuda
-          </NavLink>
-          <ul className="submenu">
+          </button>
+          <ul id="submenu-soporte" className="submenu">
             <li>
               <NavLink
                 to="/contactanos"

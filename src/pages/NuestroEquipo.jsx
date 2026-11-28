@@ -25,21 +25,21 @@ function NuestroEquipo() {
 
             <div className="redes">
               <a href="https://www.facebook.com/share/19LjbHduSA/" target="_blank" rel="noreferrer">
-                <img src={iconoFacebook} alt="Facebook" />
+                <img src={iconoFacebook} alt="Facebook de Johan Jairo Cruz Huaman" />
               </a>
 
               <a href="https://www.instagram.com/cruz__j.j?igsh=MXd1dTBlcWhkYnBhOQ==" target="_blank" rel="noreferrer">
-                <img src={iconoInstagram} alt="Instagram" />
+                <img src={iconoInstagram} alt="Instagram de Johan Jairo Cruz Huaman" />
               </a>
 
               <a href="https://www.tiktok.com/@johanjch?_r=1&_t=ZS-98L6t7SyRWe" target="_blank" rel="noreferrer">
-                <img src={iconoTiktok} alt="TikTok" />
+                <img src={iconoTiktok} alt="TikTok de Johan Jairo Cruz Huaman" />
               </a>
             </div>
           </div>
 
           <div className="card">
-            <img src={fotoEstrella} alt="Estrella De Fatima DELICIO GONZALES" className="foto" />
+            <img src={fotoEstrella} alt="Estrella de Fátima Delicio Gonzales" className="foto" />
 
             <h3>Estrella De Fatima Delicio Gonzales</h3>
 
@@ -49,15 +49,15 @@ function NuestroEquipo() {
 
             <div className="redes">
               <a href="https://www.facebook.com/share/195oSdDQtu/" target="_blank" rel="noreferrer">
-                <img src={iconoFacebook} alt="Facebook" />
+                <img src={iconoFacebook} alt="Facebook de Estrella de Fátima Delicio Gonzales" />
               </a>
 
               <a href="https://www.instagram.com/estrelladeliciogonzales?igsh=MTd3ZmNpM2g5bTB2dw%3D%3D" target="_blank" rel="noreferrer">
-                <img src={iconoInstagram} alt="Instagram" />
+                <img src={iconoInstagram} alt="Instagram de Estrella de Fátima Delicio Gonzales" />
               </a>
 
               <a href="https://www.tiktok.com/@estrellitadelicio?_r=1&_t=ZS-98J4P2J5PuO" target="_blank" rel="noreferrer">
-                <img src={iconoTiktok} alt="TikTok" />
+                <img src={iconoTiktok} alt="TikTok de Estrella de Fátima Delicio Gonzales" />
               </a>
             </div>
           </div>

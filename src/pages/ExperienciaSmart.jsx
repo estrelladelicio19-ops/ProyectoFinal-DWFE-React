@@ -11,7 +11,11 @@ function ExperienciaSmart() {
             </div>
         <div className="historia-layout">
             <section className="baner">
-                <img src={HistoriaImagen} width="200px" alt="BANNER TECH"/>
+                <img
+                    src={HistoriaImagen}
+                    width="200px"
+                    alt="Interior de una tienda de tecnología con teléfonos y computadoras en exhibición"
+                />
             </section>
 
             <section className="historia">

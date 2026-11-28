@@ -1,17 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-
-export default function FormularioProducto({ productoEditar, guardar }) {
-  const [Formulario, setFormulario] = useState({
-    id: 0,
-    marca: "",
-    nombre: "",
-    descripcion: "",
-    precio: 0,
-    moneda: "",
-    imagen: "",
-    categoriaId: "",
-  });
+export default function FormularioProducto({ productoEditar, categorias = [], guardar }) {
+  const [Formulario, setFormulario] = useState(productoEditar);
 
   function manejarCambio(e) {
     const { name, value } = e.target;
@@ -23,13 +13,8 @@ export default function FormularioProducto({ productoEditar, guardar }) {
 
   function agregar(e) {
     e.preventDefault();
-    console.log(Formulario);
     guardar(Formulario);
   }
-
-  useEffect(() => {
-    setFormulario(productoEditar);
-  }, [productoEditar]);
 
   const esEdicion = Formulario.id > 0;
 
@@ -42,13 +27,20 @@ export default function FormularioProducto({ productoEditar, guardar }) {
       <div className="form-grid">
         <div className="form-group">
           <label htmlFor="categoriaId">Categoría</label>
-          <input
-            type="text"
+          <select
             id="categoriaId"
             name="categoriaId"
             value={Formulario.categoriaId}
             onChange={manejarCambio}
-          />
+            required
+          >
+            <option value="">Selecciona una categoría</option>
+            {categorias.map((categoria) => (
+              <option key={categoria.id} value={categoria.id}>
+                {categoria.nombre}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div className="form-group">
