@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react"
+import { useNavigate } from "react-router-dom";
 
 export default function CardProducto({ id, marca, nombre, descripcion, precio, moneda, imagen, categoriaId, eliminar, editar }) {
+    const navegar = useNavigate();
     const [mensaje, setMensaje] = useState("");
 
     function editarProducto() {

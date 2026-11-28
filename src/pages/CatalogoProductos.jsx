@@ -99,7 +99,7 @@ export default function CatalogoProductos() {
             <button
               type="button"
               className="btn-ver-detalle"
-              onClick={() => verDetalle(e)}
+              onClick={() => navegar(`/productos/:id`)}
             >
               Ver detalle
             </button>

@@ -93,7 +93,7 @@ export default function CatalogoCategoria() {
                             <div className="category-card__actions">
                                 <button type="button" className="category-button category-button--edit" onClick={() => editarCategoria(e)}>Editar</button>
                                 <button type="button" className="category-button category-button--delete" onClick={() => eliminarCategoria(e.id)}>Eliminar</button> 
-                                <button type="button" className="category-button category-button--catalogo" onClick={() => navegar(`/productos`)}>Ver en catálogo</button>
+                                <button type="button" className="category-button category-button--catalogo" onClick={() => navegar(`/catalogo`)}>Ver en catálogo</button>
                             </div>
                         </article>
                     ))}
